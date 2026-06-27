@@ -1,0 +1,15 @@
+{
+  "name": "Alex Morgan",
+  "email": "alex@example.com",
+  "phone": "+1 555 010 0199",
+  "location": "Remote, United States",
+  "linkedin": "https://www.linkedin.com/in/alexmorgan",
+  "github": "https://github.com/alexmorgan",
+  "portfolio": "https://alexmorgan.dev",
+  "availability": "Available to discuss",
+  "notice_period": "2 weeks",
+  "work_authorized": true,
+  "requires_sponsorship": false,
+  "desired_salary": "",
+  "skills": ["Python", "FastAPI", "React", "PostgreSQL", "AWS", "Docker"]
+}

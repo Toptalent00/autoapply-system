@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Auto Apply Service</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Auto Apply Service</h1>
+        <p class="subtitle">Paste resume, paste job URLs, start auto apply</p>
+      </div>
+      <div id="ollamaStatus" class="status-pill">Checking Ollama</div>
+    </header>
+
+    <main class="layout">
+      <section class="workspace">
+        <section class="panel profile-panel">
+          <div class="panel-header">
+            <h2>Saved Profile</h2>
+            <span id="profileStatus" class="tracker-meta">Not loaded</span>
+          </div>
+
+          <label>
+            Profile JSON
+            <textarea id="profileJson" class="profile-area" spellcheck="false" placeholder='{"name":"Alex Morgan","email":"alex@example.com","phone":"+1 555 010 0199","location":"Remote, United States","linkedin":"https://www.linkedin.com/in/alexmorgan","github":"https://github.com/alexmorgan","work_authorized":true,"requires_sponsorship":false}'></textarea>
+          </label>
+
+          <div class="actions">
+            <button id="saveProfileButton" type="button">Save Profile</button>
+            <button id="createProfileFromResumeButton" type="button" class="secondary">Create From Resume</button>
+            <button id="loadProfileExampleButton" type="button" class="secondary">Load Profile Example</button>
+          </div>
+        </section>
+
+        <form id="batchForm" class="panel">
+          <div class="panel-header">
+            <h2>Auto Apply</h2>
+          </div>
+
+          <div class="grid two text-grid">
+            <label>
+              Resume
+              <textarea id="baseResume" name="baseResume" required spellcheck="true" placeholder="Paste your full resume here. Contact details are extracted from the resume."></textarea>
+            </label>
+            <label>
+              Job URL list
+              <textarea id="jobUrlList" name="jobUrlList" required spellcheck="false" placeholder="Paste one job URL per line."></textarea>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button id="startApplyButton" type="submit">Start Auto Apply</button>
+            <button id="loadExampleButton" type="button" class="secondary">Load Demo</button>
+          </div>
+
+          <div id="batchStatus" class="notice-list compact-status"></div>
+        </form>
+
+        <section id="resultPanel" class="panel result-panel hidden">
+          <div class="panel-header">
+            <h2>Latest Application</h2>
+            <div class="metrics">
+              <span id="matchScore">0</span>
+              <span id="reviewFlag">Review</span>
+            </div>
+          </div>
+
+          <div id="autofillStatus" class="notice-list"></div>
+          <div id="autofillReview" class="review-area hidden">
+            <div class="review-header">
+              <h2>Autofill Review</h2>
+              <button id="refreshAutofillReviewButton" type="button" class="secondary">Refresh Review</button>
+            </div>
+            <div id="autofillReviewSummary" class="notice-list"></div>
+            <a id="screenshotLink" class="button-link secondary hidden" href="#" target="_blank" rel="noreferrer">Open Screenshot</a>
+            <img id="screenshotPreview" class="screenshot-preview hidden" alt="Filled application screenshot">
+            <div id="blockerList" class="review-list"></div>
+            <div id="answerList" class="answer-list"></div>
+            <div id="skippedList" class="review-list"></div>
+            <div class="actions">
+              <button id="saveReviewAnswersButton" type="button" class="secondary">Save Answers</button>
+            </div>
+          </div>
+          <div id="warnings" class="notice-list"></div>
+          <div id="keywords" class="chip-row"></div>
+
+          <div class="tabs">
+            <button class="tab active" type="button" data-tab="resume">Resume</button>
+            <button class="tab" type="button" data-tab="cover">Cover Letter</button>
+            <button class="tab" type="button" data-tab="changes">Changes</button>
+          </div>
+
+          <pre id="resumeOutput" class="output active"></pre>
+          <pre id="coverOutput" class="output"></pre>
+          <pre id="changesOutput" class="output"></pre>
+
+          <div class="output-actions">
+            <a id="resumeDownloadLink" class="button-link secondary hidden" href="#">Download Resume</a>
+            <a id="coverDownloadLink" class="button-link secondary hidden" href="#">Download Cover Letter</a>
+            <a id="resultDownloadLink" class="button-link secondary hidden" href="#">Download AI JSON</a>
+            <button id="copyResumeButton" type="button" class="secondary">Copy Resume Text</button>
+            <button id="copyCoverButton" type="button" class="secondary">Copy Cover Text</button>
+          </div>
+
+          <div class="actions">
+            <button id="regenerateResumeButton" type="button" class="secondary">Regenerate Resume</button>
+            <button id="autofillSelectedButton" type="button">Autofill Selected</button>
+            <button id="appliedButton" type="button" class="secondary">Mark Applied</button>
+          </div>
+        </section>
+      </section>
+
+      <aside class="tracker panel">
+        <div class="panel-header">
+          <h2>Tracker</h2>
+          <button id="refreshButton" type="button" class="icon-button" title="Refresh">Refresh</button>
+        </div>
+        <div id="trackerList" class="tracker-list"></div>
+      </aside>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

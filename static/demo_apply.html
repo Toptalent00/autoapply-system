@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Demo Job Application</title>
+    <style>
+      body {
+        background: #f5f7fb;
+        color: #172033;
+        font-family: Segoe UI, Arial, sans-serif;
+        margin: 0;
+        padding: 32px;
+      }
+
+      main {
+        background: #ffffff;
+        border: 1px solid #d8dee9;
+        border-radius: 8px;
+        margin: 0 auto;
+        max-width: 760px;
+        padding: 24px;
+      }
+
+      h1 {
+        font-size: 24px;
+        margin: 0 0 20px;
+      }
+
+      label {
+        display: grid;
+        font-weight: 650;
+        gap: 6px;
+        margin-bottom: 14px;
+      }
+
+      input,
+      textarea {
+        border: 1px solid #cfd6e3;
+        border-radius: 6px;
+        font: inherit;
+        padding: 10px;
+      }
+
+      textarea {
+        min-height: 140px;
+      }
+
+      button {
+        background: #116466;
+        border: 0;
+        border-radius: 6px;
+        color: #ffffff;
+        font: inherit;
+        font-weight: 700;
+        padding: 10px 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Northstar Commerce Application</h1>
+      <form>
+        <label>Full name <input name="name" autocomplete="name"></label>
+        <label>First name <input name="first_name" autocomplete="given-name"></label>
+        <label>Last name <input name="last_name" autocomplete="family-name"></label>
+        <label>Email <input name="email" type="email" autocomplete="email"></label>
+        <label>Phone <input name="phone" type="tel" autocomplete="tel"></label>
+        <label>LinkedIn <input name="linkedin"></label>
+        <label>GitHub <input name="github"></label>
+        <label>Portfolio <input name="portfolio"></label>
+        <label>Location <input name="location"></label>
+        <label>
+          How did you hear about us?
+          <select name="source">
+            <option value="">Select one</option>
+            <option>Company Website</option>
+            <option>LinkedIn</option>
+            <option>Referral</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>
+          Pronouns
+          <select name="pronouns">
+            <option value="">Select one</option>
+            <option>He/Him</option>
+            <option>She/Her</option>
+            <option>They/Them</option>
+            <option>Prefer not to say</option>
+          </select>
+        </label>
+        <label>Resume <input name="resume" type="file"></label>
+        <label>Cover letter <textarea name="cover_letter"></textarea></label>
+        <label>Additional information <textarea name="additional_information"></textarea></label>
+        <label><input name="privacy_consent" type="checkbox" required> I agree to the candidate privacy policy.</label>
+        <button type="button">Submit Demo</button>
+      </form>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+Northstar Commerce is hiring a Senior Software Engineer to modernize commerce workflows, build scalable APIs, improve reliability, and lead backend architecture decisions.
+
+The role uses Python, FastAPI, React, PostgreSQL, Redis, Docker, AWS, CI/CD, observability, automated testing, and event-driven architecture.
+
+Experience reducing production incidents, improving API performance, modernizing legacy systems, and mentoring engineers is preferred.
